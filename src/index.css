@@ -1,0 +1,328 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #111111;
+  background: #fff7df;
+
+  --cream: #fff7df;
+  --mint: #a8e6cf;
+  --coral: #ff8f8f;
+  --yellow: #ffd66b;
+  --black: #111111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #fff7df;
+  color: #111111;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "DM Sans", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Fredoka", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #ff8f8f;
+  color: #111111;
+}
+
+/* Main page container */
+
+.section-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .section-shell {
+    width: min(1180px, calc(100% - 64px));
+  }
+}
+
+/* Cartoon shadows */
+
+.cartoon-shadow {
+  box-shadow: 5px 5px 0 #111111;
+}
+
+.cartoon-shadow-lg {
+  box-shadow: 9px 9px 0 #111111;
+}
+
+/* Physical arcade-style buttons */
+
+.cartoon-button {
+  border: 3px solid #111111;
+  box-shadow: 5px 5px 0 #111111;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.cartoon-button:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.cartoon-button:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 #111111;
+}
+
+/* Rubber hose floating animation */
+
+@keyframes rubberFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg) scaleY(1);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(1deg) scaleY(0.97);
+  }
+}
+
+.rubber-float {
+  animation: rubberFloat 2.8s ease-in-out infinite;
+}
+
+/* Wiggle animation */
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.wiggle {
+  animation: wiggle 1.4s ease-in-out infinite;
+}
+
+/* Marquee */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+/* Film grain texture */
+
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.07;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.3'/%3E%3C/svg%3E");
+
+  mix-blend-mode: multiply;
+}
+/* Smile-O-Meter */
+
+.smile-range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 18px;
+  border: 3px solid #111111;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #f1948a 0%,
+    #ffd66b 50%,
+    #a8e6cf 100%
+  );
+  box-shadow: 4px 4px 0 #111111;
+  cursor: pointer;
+}
+
+.smile-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #111111;
+  border-radius: 50%;
+  background: #fffdf5;
+  box-shadow: 3px 3px 0 #111111;
+  cursor: grab;
+}
+
+.smile-range::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.smile-range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #111111;
+  border-radius: 50%;
+  background: #fffdf5;
+  box-shadow: 3px 3px 0 #111111;
+  cursor: grab;
+}
+
+/* =========================================================
+   FINAL RESPONSIVE + UX POLISH
+   ========================================================= */
+
+html {
+  scroll-padding-top: 92px;
+}
+
+section[id] {
+  scroll-margin-top: 92px;
+}
+
+body {
+  overscroll-behavior-x: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Better touch targets */
+a,
+button,
+input[type="range"] {
+  touch-action: manipulation;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid #111111;
+  outline-offset: 4px;
+}
+
+/* Prevent oversized text on iPhones */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Improve mobile button interactions */
+@media (hover: none) {
+  .cartoon-button:hover {
+    transform: none;
+    box-shadow: 5px 5px 0 #111111;
+  }
+
+  .cartoon-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 #111111;
+  }
+}
+
+/* Small phone protection */
+@media (max-width: 374px) {
+  .section-shell {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .cartoon-shadow-lg {
+    box-shadow: 6px 6px 0 #111111;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1536px) {
+  .section-shell {
+    width: min(1320px, calc(100% - 96px));
+  }
+}
+
+/* Prevent animations from causing horizontal overflow */
+.motion-safe-overflow {
+  overflow-x: clip;
+}
+
+/* Accessible reduced-motion version */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

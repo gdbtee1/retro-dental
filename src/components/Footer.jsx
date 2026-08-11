@@ -1,4 +1,4 @@
-import { ArrowUp, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 
 function Footer() {
   return (
@@ -90,7 +90,10 @@ function Footer() {
                 href="#"
                 className="flex items-center gap-3 transition-colors hover:text-[#FF8F8F]"
               >
-                <Instagram size={18} strokeWidth={2.5} />
+                <span className="flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border-2 border-current text-[10px] font-black">
+                  IG
+                </span>
+
                 <span>@happytooth</span>
               </a>
             </div>
